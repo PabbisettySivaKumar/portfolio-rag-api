@@ -1,8 +1,11 @@
-fastapi
-uvicorn[standard]
-neo4j
-python-dotenv
-pydantic
-pydantic-settings
-litellm
-langfuse>=2.53.0,<3.0.0
+# Pinned to known-good versions. Newer litellm (seen with 1.113) requires langfuse>=4.7 for its
+# 'langfuse' callback, which breaks embed_text/chat with our langfuse 2.x client.
+# Bump deliberately and re-test /chat locally before pushing to the Space.
+fastapi==0.137.2
+uvicorn[standard]==0.49.0
+neo4j==6.2.0
+python-dotenv==1.2.2
+pydantic==2.13.4
+pydantic-settings==2.14.1
+litellm==1.89.2
+langfuse==2.60.10
