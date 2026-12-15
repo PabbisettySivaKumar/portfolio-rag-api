@@ -62,6 +62,11 @@ first event carries the `trace_id` so the client can attach `/feedback`.
 `KEEPALIVE_TOKEN` (≥32 chars; guards `/health/neo4j` and `/admin/*`),
 `FRONTEND_ORIGIN` (single or comma-separated list — see CORS caveat below).
 
+`NEO4J_USERNAME` comes from the Aura credentials file: newer instances use the
+**instance ID** as the username, not `neo4j`. The current instance was created
+2026-12-16 after the previous one was deleted (see "Recovering a deleted Aura
+instance" below).
+
 **Tuning knobs → code defaults in `app/config.py`** (single source of truth;
 don't set in the Space): `LITELLM_*` models, `RAG_TOP_K`, `RAG_MIN_SCORE` (0.80,
 tuned via the sweep — see below).
@@ -91,7 +96,27 @@ control here.** Abuse is instead capped by per-IP rate limiting on `/chat`.
 - **Neo4j keepalive:** Aura reaps idle connections. The pool is hardened
   (`liveness_check_timeout`, `max_connection_lifetime`) and a cron pings
   `POST /health/neo4j` to stay warm. Transient resets self-heal via driver retry.
+  The cron lives in the frontend repo (`keep-neo4j-active.yml`) and re-enables
+  itself via the GitHub API on every run, because GitHub disables scheduled
+  workflows after 60 days without commits. That is what let the previous Aura
+  instance get paused and deleted.
   * **Troubleshooting 401 Unauthorized**: If the GitHub Actions workflow fails with a `401` error, the secret `NEO4J_KEEPALIVE_TOKEN` configured in the frontend repository settings (`siva-portfolio`) does not match the `KEEPALIVE_TOKEN` environment variable set in the Hugging Face Space settings. Both must match exactly. Keep in mind that the backend requires the header as `Bearer <token>` (which the GitHub Action prepends automatically).
+- **Recovering a deleted Aura instance:** Neo4j only holds data derived from
+  `content/*.md`, so nothing is lost.
+  1. Create a new Aura instance and download its credentials file.
+  2. Put `NEO4J_URI`, `NEO4J_USERNAME` and `NEO4J_PASSWORD` in `.env`.
+  3. Run `./venv/bin/python scripts/ingest.py --force`. This creates the
+     `portfolio_chunk_embedding` vector index (3072 dims) and loads the chunks.
+     "label does not exist" warnings are normal on an empty database.
+  4. Set the same three secrets in the Space, then run a **Factory reboot**.
+  5. Check `/health`, ask `/chat` a question, and make sure the keepalive
+     workflow is enabled.
+
+  A new hostname can return NXDOMAIN for a few minutes while the instance is
+  still being created.
+- **Gemini 402 `RESOURCE_EXHAUSTED`:** the key's prepaid AI Studio credits are
+  used up. This takes down both ingest and `/chat`. Top up the credits or swap
+  in a key that still has quota.
 - **Rate limit:** `/chat` is 20 req/min per IP (`app/rate_limit.py`), keyed on
   `X-Forwarded-For`. Per-container, resets on redeploy.
 - **Langfuse prompts:** managed in the Langfuse UI (EU). Seed/update from code
