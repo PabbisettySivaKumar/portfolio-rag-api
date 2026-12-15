@@ -1,11 +1,11 @@
 # Contact and Availability
 
-Source: SivaKumar_Resume.pdf and public GitHub profile.
+Source: SivaKumar_Resume.pdf, LinkedIn profile, and public GitHub profile.
 
-Siva Kumar Pabbisetty is based in Bangalore, India.
+Siva Kumar Pabbisetty is based in Noida, Uttar Pradesh, India.
 
 ## Availability
-Siva is currently **actively seeking** and available for new full-time roles as an **AI Engineer, GenAI Developer, or Backend Python Developer** (open to remote or on-site positions in India). He is available for immediate hire.
+Siva is currently employed full-time as an **Artificial Intelligence Engineer at ANDPAYMENTS** (since September 2026). He is not actively job-hunting, but he is **open to interesting opportunities** in agentic AI, GenAI, and backend Python engineering, as well as freelance projects and collaborations. Email is the best way to reach him about an opportunity.
 
 
 Public contact links:
