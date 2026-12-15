@@ -2,7 +2,7 @@
 
 Source: SivaKumar_Resume.pdf and LinkedIn profile.
 
-## M.Tech in Computational Science
+## M.Tech in Computer Science
 
 Institution: Manipal Institute of Technology
 
