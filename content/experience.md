@@ -1,12 +1,24 @@
 # Experience
 
-Source: SivaKumar_Resume.pdf.
+Source: SivaKumar_Resume.pdf and LinkedIn profile.
+
+## Artificial Intelligence Engineer - ANDPAYMENTS (current role)
+
+Period: September 2026 - Present
+
+Employment type: Full-time
+
+Location: Noida, Uttar Pradesh, India (on-site)
+
+This is Siva's current job.
 
 ## AI Engineer Intern - Dotkonnekt
 
 Period: November 2025 - March 2026
 
-Siva works on production-grade AI systems involving multimodal generation, LLM integrations, data pipelines, backend APIs, and AI-powered analysis.
+Location: Bengaluru, Karnataka, India (on-site)
+
+Siva worked on production-grade AI systems involving multimodal generation, LLM integrations, data pipelines, backend APIs, and AI-powered analysis.
 
 ### Multimodal Text-to-Image Pipeline
 
@@ -37,9 +49,29 @@ Siva built agentic AI prototypes and end-to-end RAG applications during a hands-
 - Designed and deployed an intelligent CSV data analysis assistant with LLM tool calling, memory management, and automated visualization.
 - Architected multi-component AI workflows with state management, tool use, and retrieval pipelines.
 
+## Student - Scaler
+
+Period: December 2024 - August 2025
+
+Location: India (remote)
+
+Siva was a student at Scaler, an online tech education program.
+
+## Business Partner - BKN Constructions
+
+Period: November 2021 - November 2024
+
+Employment type: Self-employed (family business)
+
+Location: Tirupati, Andhra Pradesh, India (on-site)
+
+Siva was a business partner in his family's construction business, which developed his people management and teamwork skills.
+
 ## Automation Test Engineer Intern - Mast Global / Victoria's Secret
 
 Period: June 2019 - June 2020
+
+Location: Bengaluru, Karnataka, India (on-site)
 
 - Built and maintained automation frameworks using Java Selenium and Python.
 - Reduced manual testing effort through automation.

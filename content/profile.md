@@ -1,8 +1,8 @@
 # Profile
 
-Source: SivaKumar_Resume.pdf and public GitHub profile.
+Source: SivaKumar_Resume.pdf, LinkedIn profile, and public GitHub profile.
 
-Siva Kumar Pabbisetty is an AI Engineer based in Bangalore, India.
+Siva Kumar Pabbisetty is an Artificial Intelligence Engineer at ANDPAYMENTS, working full-time on-site in Noida, Uttar Pradesh, India, since September 2026.
 
 He focuses on production-grade agentic AI systems, retrieval-augmented generation (RAG), LLM integrations, vector search, backend APIs, and multi-agent workflows.
 
